@@ -75,14 +75,15 @@ nav .gold{font-weight:600}nav .m{display:none}
 [data-s="6"] #say{left:44px;top:24vh;max-width:25vw}[data-s="6"] #say h1{font-size:clamp(34px,4.4vw,68px)}
 #bar{position:fixed;left:40px;right:40px;bottom:32px;display:flex;align-items:center;justify-content:center;gap:12px}
 #bar .gold{min-height:56px;min-width:150px;font-size:19px}
-#where{padding:0 20px 0 12px;font-size:16px;font-weight:500;white-space:nowrap}#where::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(2px) rotate(45deg);transition:transform .25s}[aria-expanded=true] #where::after{transform:translateY(-2px) rotate(225deg)}
 #back,#want{padding:0 24px;min-height:56px;border-radius:30px;background:rgba(12,8,6,.62);font-weight:500}
-#rings{position:absolute;left:0;bottom:0;display:flex;align-items:center;height:72px;padding:0;border-radius:36px;background:rgba(12,8,6,.62);transition:background .25s}#rings:hover{background:rgba(12,8,6,.85)}
-#rings svg{display:block;width:72px;height:72px}
-#rings circle{fill:none;stroke:var(--ivory);stroke-width:2;transition:stroke .5s,stroke-width .5s}#rings .on{stroke:var(--gold);stroke-width:6}
-#map::before{content:"Izaberi scenu";padding:8px 18px 4px;font-size:14px;opacity:.7}
-#map{position:fixed;left:40px;bottom:116px;margin:0;padding:8px;border-radius:20px;background:var(--dark);display:grid;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-#map[hidden]{display:none}#map button{text-align:left;padding:0 18px;border-radius:14px}#map [aria-current]{color:var(--gold);font-weight:600}
+/* six thin segments: where you are, and a way straight to any scene */
+#steps{position:absolute;left:0;bottom:0;padding:9px 16px 3px;border-radius:18px;background:rgba(12,8,6,.68)}
+#where{display:block;font-size:15px;line-height:18px;font-weight:500}
+#map{display:flex;gap:6px}
+#map button{position:relative;width:30px;min-height:32px;padding:0;color:inherit}
+#map button::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;border-radius:2px;background:currentColor;opacity:.32;transition:opacity .3s,background .3s,transform .2s}
+#map .past::before{opacity:.85}#map [aria-current]::before{background:var(--gold);opacity:1}
+#map button:hover::before{opacity:1;transform:scaleY(1.7)}
 #mini{position:fixed;right:40px;bottom:32px;width:128px;text-align:center;font-size:15px;font-weight:500;transition:opacity .45s;pointer-events:none}
 #mini>span{display:inline-block;white-space:nowrap;margin:0 -30px 9px;padding:4px 12px;border-radius:16px;background:rgba(12,8,6,.7)}
 #mini div{height:214px;padding:11px 10px;border:4px solid #0C0B0A;border-radius:16px;overflow:hidden;background:#D9D2C8;color:#2B2622;text-align:left;font:400 18px/1.1 Marcellus,serif;box-shadow:0 8px 30px rgba(0,0,0,.45);transition:background 1s}
@@ -97,13 +98,13 @@ nav .gold{font-weight:600}nav .m{display:none}
  body #say h1{font-size:clamp(38px,11.5vw,64px)!important}
  body[data-s="1"] #stage~#say{top:92px;bottom:auto}
  #scrim{opacity:1}
- #bar{left:16px;right:16px;bottom:20px;gap:8px}#rings{position:static;width:56px;height:56px;flex:none}#rings svg{width:56px;height:56px}
- #bar .gold{flex:1;min-width:0}#back{padding:0 18px}#map{left:16px;bottom:88px}
+ #bar{left:16px;right:16px;bottom:20px;gap:8px}
+ #bar .gold{flex:1;min-width:0}#back{padding:0 18px}
  #mini{right:22px;bottom:104px;transform:scale(.8);transform-origin:100% 100%}
  body[data-s="2"] #stage~#say,body[data-s="3"] #stage~#say,body[data-s="4"] #stage~#say{right:148px}
  body[data-s="3"] #say h1,body[data-s="4"] #say h1{font-size:clamp(34px,9.6vw,60px)!important}
 }
-@media(max-height:520px) and (min-aspect-ratio:1/1){#mini{display:none}#say h1{font-size:32px!important}[data-s="0"] #say{bottom:96px}[data-s="4"] #say{bottom:100px}#bar{bottom:14px}#rings{display:none}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#mini{display:none}#say h1{font-size:32px!important}[data-s="0"] #say{bottom:96px}[data-s="4"] #say{bottom:100px}#bar{bottom:14px}#steps{display:none}}
 #mini{width:150px;font-size:16px}#mini div{height:206px;padding:16px 13px;border-width:5px;border-radius:20px;font-size:29px;line-height:1.02}
 #mini .d{font-size:25px}#mini .c s{height:58px;margin-top:11px}#mini u,#mini .c u,#mini .d u{height:30px;border-radius:15px;margin-top:12px;padding:0}#mini .d u{background:#5A3A1E}#mini .d img{width:120px;margin:4px 0 -2px -4px}
 @media(max-aspect-ratio:1/1){#mini{transform:none!important;width:126px;font-size:14px;right:16px!important}#mini div{height:172px;font-size:25px;padding:13px 11px}#mini .d{font-size:21px}#mini .c s{height:42px;margin-top:10px}#mini .d img{width:98px;margin:2px 0 -2px 0}#mini u,#mini .c u,#mini .d u{height:24px;margin-top:10px}}
@@ -113,17 +114,16 @@ nav .gold{font-weight:600}nav .m{display:none}
 body[data-s="6"] #say{max-width:20.5vw}body[data-s="6"] #say h1{font-size:clamp(26px,3.5vw,60px)}
 }
 @media(min-width:1100px) and (min-height:700px) and (min-aspect-ratio:1/1){#mini{transform:scale(1.25);transform-origin:100% 100%}}
-@media(max-width:860px),(max-aspect-ratio:1/1){#want,#where b{display:none}}
-@media(max-aspect-ratio:1/1){#rings{position:relative}#where{position:absolute;left:0;right:0;top:57px;padding:0;text-align:center;font-size:12px;line-height:16px}#where::after{width:5px;height:5px;margin-left:5px;border-width:1.5px 0 0 1.5px;transform:translateY(0) rotate(45deg)}}
+@media(max-width:860px),(max-aspect-ratio:1/1){#want{display:none}}
+@media(max-aspect-ratio:1/1){[data-s="5"] #scrim{background:linear-gradient(transparent 46%,rgba(6,5,16,.88) 66%,rgba(6,5,16,.96))}#steps{left:4px;right:4px;bottom:62px;padding:0;background:none}#where{display:none}#map{gap:5px}#map button{flex:1;width:auto;min-height:36px}#map button::before{top:18px}body #stage~#say{bottom:128px}#mini{bottom:120px!important}}
 button{white-space:nowrap}
 @media(max-aspect-ratio:1/1){#bar .gold{padding:0 12px}}
 @media(max-width:380px){nav button,nav .gold{padding:0 12px;font-size:15px}#bar{gap:6px}#back{padding:0 14px}#bar .gold{font-size:17px}}
 </style>
 <div id="say" aria-live="polite"><h1>Sajt u koji se ulazi.</h1><p hidden></p></div>
 <div id="mini" hidden><span>Ovako nastaje sajt</span><div></div></div>
-<div id="map" hidden></div>
 <div id="bar">
-<button id="rings" aria-label="Izaberi nivo" aria-expanded="false" aria-controls="map"><svg viewBox="-4 -4 96 96" aria-hidden="true"><circle cx="44" cy="44" r="40"/><circle cx="45" cy="42" r="30"/><circle cx="44" cy="40" r="21"/><circle cx="46" cy="38" r="12"/><circle cx="46" cy="36" r="4"/></svg><span id="where" aria-hidden="true"></span></button>
+<div id="steps" role="navigation" aria-label="Scene"><span id="where" aria-hidden="true"></span><div id="map"></div></div>
 <button id="back" hidden>Nazad</button><button id="want" data-open="kontakt" hidden>Hoću svoj sajt</button><button id="next" class="gold">Uđi</button>
 </div>
 
@@ -197,29 +197,28 @@ const LJUDI = [       // opis se vidi tek kad je upisan
  {ime:'Vlastimir', opis:'', boja:'#F2C46B'},
  {ime:'Nenad', opis:'', boja:'#8FC4FF'}];
 const S = [
- {f:1,n:'Početak',t:'Sajt u koji se ulazi.',p:'Sajtovi i onlajn prodavnice za firme, od ideje do puštanja u rad.',go:'Pogledaj kako',ring:0,v:'12',s:'rgba(4,5,9,.8)',lights:[.30,.44,.33,.50],pl:[.22,.50,.30,.54]},
- {f:3,n:'Reči',t:'Kupac odmah razume šta nudiš.',ring:1,mini:'b',v:'3',s:'rgba(62,28,8,.85)',lights:[.55,.42,.58,.46],pl:[.62,.40,.70,.43]},
- {f:4,n:'Raspored',t:'Lako nađe ono što traži.',ring:2,mini:'c',v:'4',s:'rgba(8,12,30,.9)',lights:[.43,.30,.46,.35],pl:[.40,.36,.46,.39]},
- {f:5,n:'Kod',t:'Radi brzo i na telefonu.',ring:3,mini:'d',v:'5',s:'rgba(8,14,40,.85)'},
- {f:6,n:'Gotov sajt',t:'Od ideje do sajta koji ljudi pamte.',p:'Pekara Zora je izmišljen primer.',ring:4,v:'6',s:'rgba(40,10,2,.7)'},
- {f:7,n:'Izlog',t:'A kako tebe vide kupci?',go:'Hoću svoj sajt',ring:4,s:'rgba(6,18,34,.8)'}];
+ {f:1,n:'Početak',t:'Sajt u koji se ulazi.',p:'Sajtovi i onlajn prodavnice za firme, od ideje do puštanja u rad.',go:'Pogledaj kako',v:'12',s:'rgba(4,5,9,.8)',lights:[.30,.44,.33,.50],pl:[.22,.50,.30,.54]},
+ {f:3,n:'Reči',t:'Kupac odmah razume šta nudiš.',mini:'b',v:'3',s:'rgba(62,28,8,.85)',lights:[.55,.42,.58,.46],pl:[.62,.40,.70,.43]},
+ {f:4,n:'Raspored',t:'Lako nađe ono što traži.',mini:'c',v:'4',s:'rgba(8,12,30,.9)',lights:[.43,.30,.46,.35],pl:[.40,.36,.46,.39]},
+ {f:5,n:'Kod',t:'Radi brzo i na telefonu.',mini:'d',v:'5',s:'rgba(8,14,40,.85)'},
+ {f:6,n:'Gotov sajt',t:'Od ideje do sajta koji ljudi pamte.',p:'Pekara Zora je izmišljen primer.',v:'6',s:'rgba(6,5,16,.9)'},
+ {f:7,n:'Izlog',t:'A kako tebe vide kupci?',go:'Hoću svoj sajt',s:'rgba(6,18,34,.8)'}];
 const MINI = {b:'Topao hleb od pet ujutru',c:'Topao hleb<s></s><u></u>',d:'Topao hleb<img src="a/hleb.png" alt=""><u></u>'};
 const $ = id => document.getElementById(id), film = $('film'), rew = $('rew'), calm = navigator.connection?.saveData ? {matches:true} : matchMedia('(prefers-reduced-motion:reduce)'), tall = matchMedia('(max-aspect-ratio:1/1)');
 let at = 0, flying = null, front = $('a'), rear = $('b');
 const o = () => tall.matches ? 'p' : 'l', still = i => `a/${o()}${S[i].f}.jpg`, clip = i => `a/${o()}${S[i].v}.mp4`, back = i => `a/${o()}${S[i-1].v}r.mp4`;
 const load = (v, src) => { if (v.dataset.src !== src){ v.dataset.src = src; v.preload = 'auto'; v.src = src; v.load(); } };
 
-$('map').innerHTML = S.map((s,i) => `<button data-i="${i}">${s.n}</button>`).join('');
+$('map').innerHTML = S.map((s,i) => `<button data-i="${i}" aria-label="${i+1}. ${s.n}"></button>`).join('');
 
 function words(i){
   const s = S[i]; document.body.dataset.s = s.f-1;
   $('say').firstElementChild.textContent = s.t;
   const p = $('say').lastElementChild; p.hidden = !s.p; p.textContent = s.p || '';
   $('next').textContent = s.go || 'Dalje'; $('back').hidden = !i; $('want').hidden = !!i;
-  $('where').innerHTML = `<b>${s.n}</b> ${i+1}/${S.length}`; $('rings').setAttribute('aria-label', `Izaberi scenu, sada ${i+1} od ${S.length}: ${s.n}`);
+  $('where').textContent = s.n;
   $('mini').hidden = !s.mini; if (s.mini){ const d = $('mini').lastElementChild; d.className = s.mini; d.innerHTML = MINI[s.mini]; }
-  document.querySelectorAll('#rings circle').forEach((c,k) => c.classList.toggle('on', k === s.ring));
-  document.querySelectorAll('#map button').forEach((b,k) => k === i ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('#map button').forEach((b,k) => { b.classList.toggle('past', k < i); k === i ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'); });
   $('torch').style.opacity = s.torch ? 1 : 0; $('scrim').style.setProperty('--s', s.s);
 }
 function ready(i){   // fetch what the next click needs, forward first
@@ -237,7 +236,6 @@ function go(i, quiet){
   if (flying){ land(); return; }
   if (i < 0 || i >= S.length || document.body.classList.contains('fly')) return;
   if (i === at) return;
-  $('map').hidden = true; $('rings').setAttribute('aria-expanded','false');
   const from = at; at = i; if (!quiet) mark('pushState', {i}, i ? '#nivo-'+(i+1) : location.pathname+location.search); document.body.classList.add('fly'); $('torch').style.opacity = 0;
   const end = async cut => { await show(i, cut); words(i); document.body.classList.remove('fly'); setTimeout(() => { film.classList.remove('on'); rew.classList.remove('on'); setTimeout(() => ready(i), 640); }, 60); };
   const reel = i === from+1 ? film : i === from-1 ? rew : null;
@@ -252,10 +250,11 @@ function go(i, quiet){
 $('next').onclick = () => at === S.length-1 && !flying ? open('kontakt') : go(at+1);
 $('back').onclick = () => flying ? land() : go(at-1);
 $('logo').onclick = () => go(0);
-$('rings').onclick = () => { const m = $('map'); m.hidden = !m.hidden; $('rings').setAttribute('aria-expanded', !m.hidden); };
-$('map').onclick = e => { const b = e.target.closest('button'); if (b){ $('map').hidden = true; go(+b.dataset.i); } };
+$('map').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+$('map').onpointerover = e => { const b = e.target.closest('button'); if (b) $('where').textContent = S[b.dataset.i].n; };
+$('map').onpointerleave = () => $('where').textContent = S[at].n;
 const stage = $('stage'); let down = null;
-stage.onpointerdown = e => { down = [e.clientX, e.clientY]; $('map').hidden = true; torch(e); };
+stage.onpointerdown = e => { down = [e.clientX, e.clientY]; torch(e); };
 stage.onpointermove = torch;
 stage.onpointerup = e => {
   if (!down) return; const dx = e.clientX-down[0], dy = e.clientY-down[1]; down = null;
@@ -270,7 +269,6 @@ addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]')) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(at+1);
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(at-1);
-  if (e.key === 'Escape') $('map').hidden = true;
 });
 tall.addEventListener('change', () => { flying = null; film.classList.remove('on'); rew.classList.remove('on'); document.body.classList.remove('fly'); front.src = still(at); words(at); ready(at); });
 
@@ -332,8 +330,6 @@ function alive(t, W, H, f, a){   // stars, dust, windows and glow, one kind per 
   if (f === 1) rnd.slice(0,46).forEach(r => { const k = Math.max(0, Math.sin(T*(.5+r[2])+r[3]*9)); if (r[1] < .5 && Math.abs(r[0]-.5) < .32) return; g.fillStyle = `rgba(255,248,230,${.75*k*k*a})`; g.beginPath(); g.arc(r[0]*W, r[1]*H*.9, .5+r[3]*1.1, 0, 7); g.fill(); });
   if (f === 3) rnd.forEach(r => { const x = ((r[0]+T*(.006+.022*r[2]))%1.1-.05)*W, y = (r[1]*.75+.25+Math.sin(T*.5+r[3]*9)*.012)*H; g.fillStyle = `rgba(255,226,180,${(.12+.4*r[3])*a})`; g.beginPath(); g.arc(x, y, .5+r[2]*r[2]*2.4, 0, 7); g.fill(); });
   if (f === 4 || f === 5) rnd.slice(0,70).forEach(r => { const k = Math.max(0, Math.sin(T*(.35+.5*r[2])+r[3]*20)), y = tl ? .30+.32*r[1] : (f === 4 ? .32+.62*r[1] : .05+.9*r[1]); g.fillStyle = `rgba(255,190,110,${.9*k*k*k*a})`; const z = tl ? 1.5 : 2; g.fillRect(r[0]*W, y*H, z, z); });
-  if (f === 6){ const x = W*(tl ? .5 : .745), y = H*(tl ? .37 : .5), R = Math.max(W,H)*(tl ? .42 : .5), k = (.5+.5*Math.sin(T*1.1))*.2*a, q = g.createRadialGradient(x,y,R*.35,x,y,R); q.addColorStop(0,`rgba(255,190,90,0)`); q.addColorStop(.45,`rgba(255,200,110,${k})`); q.addColorStop(1,'rgba(255,170,60,0)'); g.fillStyle = q; g.fillRect(0,0,W,H);
-    rnd.slice(0,26).forEach(r => { const u = (T*(.05+.05*r[2])+r[3])%1, an = r[0]*6.28, d = R*(.45+.55*u); g.fillStyle = `rgba(255,220,150,${(1-u)*u*2.6*a})`; g.beginPath(); g.arc(x+Math.cos(an)*d, y+Math.sin(an)*d, .8+r[1]*1.4, 0, 7); g.fill(); }); }
   if (f === 7) rnd.slice(0,30).forEach(r => { const u = (T*(.025+.03*r[2])+r[3])%1; g.fillStyle = `rgba(255,232,190,${.55*Math.sin(u*3.14)*a})`; g.beginPath(); g.arc(((tl ? .1 : .32)+r[0]*(tl ? .8 : .62)+Math.sin(T*.4+r[1]*9)*.01)*W, (.62-.45*u)*H, .5+r[1]*1.2, 0, 7); g.fill(); });
 }
 function frame(t){
