@@ -33,7 +33,7 @@ button{cursor:pointer;border:0;background:none;min-height:44px;-webkit-tap-highl
 #stage>img,#stage>video,#stage>canvas,#torch,#scrim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #stage>img{transition:opacity .5s,transform .9s cubic-bezier(.3,0,.2,1)}
 #stage>.gone{opacity:0}
-#film,#rew{opacity:0;transition:opacity .35s}#film.on,#rew.on{opacity:1;transition:none}
+#film,#rew{opacity:0;transition:opacity .6s}#film.on,#rew.on{opacity:1;transition:none}
 #stage>canvas,#torch,#scrim{pointer-events:none}
 #torch{opacity:0;transition:opacity .8s;background:radial-gradient(circle at var(--x,55%) var(--y,55%),transparent 0,rgba(4,3,3,.12) 15vmax,rgba(4,3,3,.8) 42vmax)}
 #scrim{background:linear-gradient(transparent 45%,var(--s,rgba(0,0,0,.6)) 88%);opacity:0;transition:opacity .5s}
@@ -232,13 +232,14 @@ function show(i, slow){   // swap the still underneath
   return rear.decode().then(done, done);
 }
 function land(){ if (!flying) return; const f = flying; flying = null; clearTimeout(f.timer); f.end(); }
+const mark = (how, state, url) => { try { history[how](state, '', url); } catch {} };   // istorija pregledača, sajt radi i bez nje
 function go(i, quiet){
   if (flying){ land(); return; }
   if (i < 0 || i >= S.length || document.body.classList.contains('fly')) return;
   if (i === at) return;
   $('map').hidden = true; $('rings').setAttribute('aria-expanded','false');
-  const from = at; at = i; if (!quiet) history.pushState({i}, '', i ? '#nivo-'+(i+1) : location.pathname+location.search); document.body.classList.add('fly'); $('torch').style.opacity = 0;
-  const end = async cut => { await show(i, cut); words(i); document.body.classList.remove('fly'); setTimeout(() => { film.classList.remove('on'); rew.classList.remove('on'); setTimeout(() => ready(i), 380); }, 60); };
+  const from = at; at = i; if (!quiet) mark('pushState', {i}, i ? '#nivo-'+(i+1) : location.pathname+location.search); document.body.classList.add('fly'); $('torch').style.opacity = 0;
+  const end = async cut => { await show(i, cut); words(i); document.body.classList.remove('fly'); setTimeout(() => { film.classList.remove('on'); rew.classList.remove('on'); setTimeout(() => ready(i), 640); }, 60); };
   const reel = i === from+1 ? film : i === from-1 ? rew : null;
   const canFilm = reel && !calm.matches && reel.dataset.src === (reel === film ? clip(from) : back(from)) && reel.readyState >= 3;
   if (!canFilm){ setTimeout(() => end(true), calm.matches ? 0 : 200); return; }
@@ -278,7 +279,7 @@ const opened = () => document.querySelector('dialog[open]');
 function open(id, quiet){
   const was = opened(); if (was) was.close();
   $(id).showModal(); $(id).scrollTop = 0;
-  if (!quiet) history[was ? 'replaceState' : 'pushState']({i:at, d:id}, '');
+  if (!quiet) mark(was ? 'replaceState' : 'pushState', {i:at, d:id});
 }
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', () => { if (!opened() && history.state?.d) history.back(); }));
 addEventListener('popstate', e => {
@@ -356,7 +357,7 @@ function frame(t){
 if (!calm.matches) requestAnimationFrame(frame);
 
 const h = location.hash.slice(1), first = S.findIndex((s,i) => 'nivo-'+(i+1) === h);
-at = Math.max(0, first); history.replaceState({i:at}, ''); front.src = still(at); words(at); front.decode().catch(()=>{}).then(() => ready(at));
+at = Math.max(0, first); mark('replaceState', {i:at}); front.src = still(at); words(at); front.decode().catch(()=>{}).then(() => ready(at));
 }
 </script>
 </body>
