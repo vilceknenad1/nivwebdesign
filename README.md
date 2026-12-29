@@ -16,9 +16,13 @@ Ceo sajt su `index.html` i folder `a` (slike i video). Ništa ne treba da se ins
 Podaci se upisuju u `index.html`, u delu `Podaci studija`:
 
 - `TELEFON`: u obliku `+381601234567`. Dugmad za poziv, Viber i WhatsApp se tada pojave sama.
-- `LJUDI`: ime i opis za svakog. Dok su prazni, na sajtu piše da podaci tek dolaze.
+- `LJUDI`: opis (uloga i jedna rečenica) za svakog. Dok je opis prazan, vidi se samo ime.
+- `CENA` i `ROK`: npr. `Sajt za firmu od 500 evra.` Pojave se na dnu odeljka „Šta pravimo". Dok su prazni, ne vide se.
+- `FORMA`: adresa servisa za forme.
 
-**Forma za upit još ne šalje poruke.** GitHub Pages ne može sam da prima forme, pa treba povezati spoljni servis za forme. Upisivanje adrese u `EMAIL` samo menja tekst poruke, ne uključuje slanje.
+**Forma za upit ne šalje poruke dok `FORMA` ne bude upisana.** GitHub Pages ne može sam da prima forme. Napravi nalog na servisu kao što je Formspree, napravi formu, pa njenu adresu (`https://formspree.io/f/...`) upiši u `FORMA`. Zatim pošalji sebi probni upit.
+
+Slika koja se vidi kad se link podeli je `a/og.jpg`. Ako sajt pređe na svoj domen, promeni adrese `og:url` i `og:image` na vrhu `index.html`.
 
 Pekara Zora je izmišljen primer.
 
